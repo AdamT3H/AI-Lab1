@@ -1,0 +1,29 @@
+Debugger listening on ws://127.0.0.1:53343/0ae39854-66ec-41b3-968a-20f238a2544c
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+
+> agentic-course-starter@0.1.0 verify
+> tsx scripts/verify.ts docs/lab2/verify-input.diff
+
+Debugger listening on ws://127.0.0.1:53345/0d87c071-a160-4819-96ca-2e259c439967
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Debugger listening on ws://127.0.0.1:53347/c57b7846-eec1-4375-a75e-2d86406f3e40
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Верифікатор: gemini-3.5-flash-lite
+
+| id | вердикт | причина | evidence |
+|---|---|---|---|
+| A1 | unknown | У diff міститься лише додавання нового файлу src/agent/agent-aisdk.ts. У ньому немає жодних доказів чи результатів виконання команд `npm run typecheck`, `npm run lint`, `npm test` або `npm run build`. | src/agent/agent-aisdk.ts (новий файл) |
+| A2 | unknown | Зміна містить лише код агента для AI SDK (src/agent/agent-aisdk.ts) і не чіпає файл docs/lab2/golden/queries.jsonl, тому в diff немає жодних доказів щодо цього критерію. |  |
+| A3 | unknown | Diff містить лише код файлу src/agent/agent-aisdk.ts і не містить файлу docs/lab2/eval-report.md чи інформації про 20 запитів. | diff --git a/src/agent/agent-aisdk.ts b/src/agent/agent-aisdk.ts |
+| A4 | unknown | Наданий diff містить реалізацію файлового агента за допомогою AI SDK, але не містить логіки пошуку документів, пошукових відповідей чи перевірки ID документів. | src/agent/agent-aisdk.ts |
+| A5 | unknown | Наданий diff містить реалізацію агента на основі AI SDK (src/agent/agent-aisdk.ts) з інструментами list_files, read_file та write_file, але він не стосується пошукового MCP-сервера та не містить доказів щодо надання лише read-only інструментів або відхилення запитів поза корпусом у межах MCP-сервера. | src/agent/agent-aisdk.ts |
+| A6 | unknown | У наданому diff відсутній файл docs/lab2/mcp-integration.md, зміна стосується лише src/agent/agent-aisdk.ts. | Diff містить лише новий файл src/agent/agent-aisdk.ts. |
+| A7 | unknown | Diff містить реалізацію агента на основі AI SDK, але в ньому відсутні будь-які зміни в конфігурації CI (наприклад, GitHub Actions workflow чи подібні конфігураційні файли), які б стосувалися мережевого доступу чи перевірок у середовищі CI. |  |
+
+Брама зелена (fail немає).
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
