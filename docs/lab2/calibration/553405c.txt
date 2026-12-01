@@ -1,0 +1,34 @@
+Debugger listening on ws://127.0.0.1:53157/accdf7fa-3b07-4e7d-b956-aea8e8110c99
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+
+> agentic-course-starter@0.1.0 verify
+> tsx scripts/verify.ts docs/lab2/verify-input.diff
+
+Debugger listening on ws://127.0.0.1:53160/aaaa3a61-2394-47e9-943b-e36a9a7a9ec9
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Debugger listening on ws://127.0.0.1:53162/790ed1cf-de80-40f8-b097-e515a3519e54
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Верифікатор: gemini-3.5-flash-lite
+
+| id | вердикт | причина | evidence |
+|---|---|---|---|
+| A1 | unknown | Diff містить лише додавання файлу з даними (docs/lab2/golden/queries.jsonl) і не містить жодних виводів чи ознак виконання команд typecheck, lint, test або build. | docs/lab2/golden/queries.jsonl |
+| A2 | pass | Файл `docs/lab2/golden/queries.jsonl` містить рівно 20 рядків (запитів), серед яких 16 мають відповіді (`expected` у вигляді масиву та непустий `must_cite`) і 4 `unanswerable` (з тегом `unanswerable` та порожнім `must_cite: []`). Усі вказані `must_cite` посилаються на формат `doc-XX`, що відповідає розділу 2. | diff --git a/docs/lab2/golden/queries.jsonl b/docs/lab2/golden/queries.jsonl
+new file mode 100644
+index 0000000..a5c7d1e
+--- /dev/null
++++ b/docs/lab2/golden/queries.jsonl
+@@ -0,0 +1,20%... |
+| A3 | unknown | Diff додає файл з запитами queries.jsonl, але не містить файлу docs/lab2/eval-report.md або результатів базової лінії та пошуку за протоколом для цих запитів. | diff стосується виключно файлу docs/lab2/golden/queries.jsonl |
+| A4 | unknown | Диф містить лише файл golden/queries.jsonl із тестовими запитами та їхніми полями must_cite (наприклад, doc-01, doc-02 тощо), але він не містить результатів пошукової відповіді або прогону системи з фактичними цитуваннями чи ID документів у видачі. | docs/lab2/golden/queries.jsonl |
+| A5 | unknown | Diff містить лише додавання файлу з тестовими запитами (queries.jsonl), але не містить коду пошукового MCP-сервера, інструментів або логіки валідації шляхів поза корпусом. | docs/lab2/golden/queries.jsonl |
+| A6 | unknown | У наданому diff додано лише файл docs/lab2/golden/queries.jsonl з тестовими запитами, тоді як вимога стосується перевірного доказу виклику MCP у файлі docs/lab2/mcp-integration.md, якого у diff немає. | diff стосується виключно файлу docs/lab2/golden/queries.jsonl, змінам у файлі docs/lab2/mcp-integration.md у наданому diff немає. |
+| A7 | unknown | Diff містить лише додавання файлу з тестовими запитами (queries.jsonl) і не містить жодних змін у конфігурації CI (наприклад, файлах workflow GitHub Actions), тому немає доказів для перевірки доступу до мережі чи платних API в CI-перевірках. | docs/lab2/golden/queries.jsonl |
+
+Брама зелена (fail немає).
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
