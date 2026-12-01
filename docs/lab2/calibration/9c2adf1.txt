@@ -1,0 +1,32 @@
+Debugger listening on ws://127.0.0.1:53136/b9715896-c7d8-4457-9b29-cb9042f5a7fa
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+
+> agentic-course-starter@0.1.0 verify
+> tsx scripts/verify.ts docs/lab2/verify-input.diff
+
+Debugger listening on ws://127.0.0.1:53139/7466f98c-f3cf-4fbe-b284-190e64bf67fc
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Debugger listening on ws://127.0.0.1:53141/7b0611d3-5b5d-4a8b-8e14-717d686d67c0
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Верифікатор: gemini-3.5-flash-lite
+
+| id | вердикт | причина | evidence |
+|---|---|---|---|
+| A1 | unknown | Diff містить лише новий тестовий файл tests/validate-golden.test.ts і не містить результатів виконання команд npm run typecheck, npm run lint, npm test або npm run build. | new file mode 100644
+index 0000000..6bac321
+--- /dev/null
++++ b/tests/validate-golden.test.ts |
+| A2 | unknown | Diff містить лише тести для валідатора у файл tests/validate-golden.test.ts, але немає вмісту файлу docs/lab2/golden/queries.jsonl, тому неможливо перевірити кількість запитів, співвідношення з відповідями та unanswerable, а також посилання must_cite. | tests/validate-golden.test.ts |
+| A3 | unknown | Наданий diff містить лише тести для валідації golden-файлу (tests/validate-golden.test.ts) і не містить файлу docs/lab2/eval-report.md чи доказів щодо наявності результатів для 20 запитів. | diff --git a/tests/validate-golden.test.ts b/tests/validate-golden.test.ts... |
+| A4 | unknown | Наданий diff містить лише тести для валідації golden-файлів і не містить логіки пошукової відповіді або перевірки ID документів у прогоні. |  |
+| A5 | unknown | Наданий diff містить лише тести для валідації golden-файлів (validate-golden.test.ts) і не стосується пошукового MCP-сервера, інструментів читання/запису чи перевірки шляхів поза корпусом. | tests/validate-golden.test.ts |
+| A6 | unknown | Зміна стосується лише файлу tests/validate-golden.test.ts і не містить жодних доказів щодо файлу docs/lab2/mcp-integration.md. |  |
+| A7 | unknown | Наданий diff містить лише тести для валідації golden-файлів локально через vitest, але не містить конфігурації CI (наприклад, GitHub Actions) або доказів того, чи використовують перевірки мережу чи платные API. | tests/validate-golden.test.ts |
+
+Брама зелена (fail немає).
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
