@@ -1,0 +1,31 @@
+Debugger listening on ws://127.0.0.1:53180/19415269-ed3d-4fd3-b50d-c4023b6709c3
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+
+> agentic-course-starter@0.1.0 verify
+> tsx scripts/verify.ts docs/lab2/verify-input.diff
+
+Debugger listening on ws://127.0.0.1:53183/5d383584-2afe-4c62-83a6-e5c758d0f5fd
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Debugger listening on ws://127.0.0.1:53185/86f77429-33a4-4dac-9ffb-c660a2c62a67
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Верифікатор: gemini-3.5-flash-lite
+
+| id | вердикт | причина | evidence |
+|---|---|---|---|
+  повтор 1 після: https://generativelanguage.googleapis.com/v1beta/openai/chat/completions → HTTP 503: [{
+  "error": {
+| A1 | unknown | Diff містить лише лог-файл та новий скрипт baseline.ts, але не містить запуску команд typecheck, lint, test чи build і результатів їхнього виконання. | scripts/baseline.ts |
+| A2 | unknown | Наданий diff містить лише зміни в .agent-log/copilot.jsonl та додавання файлу scripts/baseline.ts. Сам файл docs/lab2/golden/queries.jsonl не змінено і відсутній у diff, тому немає доказів щодо кількості запитів та посилань must_cite. |  |
+| A3 | unknown | Diff містить лише скрипт базової лінії (scripts/baseline.ts) та лог-файл, але не містить файлу `docs/lab2/eval-report.md` із результатами для 20 запитів. | scripts/baseline.ts |
+| A4 | unknown | Наданий diff містить лише додавання базової лінії без пошуку (scripts/baseline.ts) та лог-файл, але не містить результатів прогону пошукових відповідей чи перевірки наявності валідних/невалідних ID документів у них. | scripts/baseline.ts |
+| A5 | unknown | Diff містить лише оновлення логу agent та новий скрипт базової лінії без пошуку (scripts/baseline.ts), але немає жодних змін, що стосуються реалізації пошукового MCP-сервера, інструментів читання чи перевірки шляхів поза корпусом. | scripts/baseline.ts |
+| A6 | unknown | Файл docs/lab2/mcp-integration.md не зачеплено у наданому diff (змінено лише .agent-log/copilot.jsonl та додано scripts/baseline.ts). |  |
+| A7 | unknown | Наданий diff містить лише зміну у внутрішньому лог-файлі агента та додавання нового скрипту `scripts/baseline.ts`, але не змінює конфігурацію CI-перевірок (наприклад, GitHub Actions workflow у `.github/workflows/`), тому в diff немає прямих доказів щодо наявності чи відсутності мережевих/платних API викликів у самих CI-перевірках. | scripts/baseline.ts |
+
+Брама зелена (fail немає).
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
