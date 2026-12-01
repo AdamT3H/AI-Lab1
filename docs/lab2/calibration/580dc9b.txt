@@ -1,0 +1,29 @@
+Debugger listening on ws://127.0.0.1:53290/e6c4e04f-d0d5-4608-b52d-c8980b1c9118
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+
+> agentic-course-starter@0.1.0 verify
+> tsx scripts/verify.ts docs/lab2/verify-input.diff
+
+Debugger listening on ws://127.0.0.1:53293/f25912f0-36a3-439c-94e2-909e5582668b
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Debugger listening on ws://127.0.0.1:53295/0c26de9b-fa0e-437c-9860-2f5dffe19ffd
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Верифікатор: gemini-3.5-flash-lite
+
+| id | вердикт | причина | evidence |
+|---|---|---|---|
+| A1 | pass | У логах виконання команд у файлі .agent-log/copilot.jsonl зафіксовано успішне виконання npm test, npm run lint, npm run typecheck та npm run build (результат "ok"). | {"ts":"2026-09-16T23:15:03.804Z","tool":"bash","input":{"command":"npm test"},"result":"ok"} та наступні рядки для lint, typecheck і build у .agent-log/copilot.jsonl |
+| A2 | unknown | У наданому diff відсутній файл docs/lab2/golden/queries.jsonl, тому немає доказів для перевірки кількості запитів, відповідей, unanswerable та must_cite. | Diff містить лише зміни у .agent-log/copilot.jsonl та створення файлу app/api/health/route.ts. |
+| A3 | unknown | Diff містить лише лог агента та додавання файлу health-роута, але не містить змін у файлі docs/lab2/eval-report.md чи інформації про 20 запитів. | .agent-log/copilot.jsonl та app/api/health/route.ts |
+| A4 | unknown | Наданий diff містить лише лог інструментів агента та код створення API health-роуту, але не містить даних про пошукові відповіді чи ID документів, яких стосується критерій. | diff --git a/app/api/health/route.ts b/app/api/health/route.ts |
+| A5 | unknown | Зміни містять лише логування агентів та додавання health-роуту (app/api/health/route.ts). У diff немає жодної інформації про пошуковий MCP-сервер, його інструменти або обробку запитів за шляхами поза корпусом. | app/api/health/route.ts |
+| A6 | unknown | У наданому diff відсутні будь-які зміни у файлі docs/lab2/mcp-integration.md. | Diff містить лише зміни у файлах .agent-log/copilot.jsonl та app/api/health/route.ts. |
+| A7 | unknown | Наданий diff містить лише лог-файл агента та додавання файлу роуту health API, але в ньому відсутній вміст конфігурації CI (наприклад, .github/workflows/ci.yml), який би підтверджував чи спростовував використання мережі або платних API у перевірках. | diff стосується лише .agent-log/copilot.jsonl та app/api/health/route.ts |
+
+Брама зелена (fail немає).
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
