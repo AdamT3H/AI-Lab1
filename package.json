@@ -19,24 +19,26 @@
     "sync-skills": "tsx scripts/sync-skills.ts",
     "log:import": "tsx scripts/transcript-to-jsonl.ts",
     "verify": "tsx scripts/verify.ts docs/lab2/verify-input.diff",
-  "index": "node --env-file=.env.local --import tsx scripts/build-index.ts"
+    "index": "node --env-file=.env.local --import tsx scripts/build-index.ts",
+    "mcp": "tsx src/mcp/server.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.87",
     "@ai-sdk/openai-compatible": "^3.0.62",
     "@langfuse/otel": "^5.13.0",
     "@langfuse/vercel-ai-sdk": "^5.13.0",
+    "@modelcontextprotocol/server": "^2.4.0",
     "@opentelemetry/sdk-node": "^0.222.0",
     "ai": "^7.0.127",
     "next": "^16.3.4",
     "ollama-ai-provider-v2": "^4.0.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "zod": "^4.5.4"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
-    "@types/node": "^24.13.3",
+    "@types/node": "^24.19.4",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "eslint": "^9.39.5",
