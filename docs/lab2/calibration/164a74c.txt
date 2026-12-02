@@ -1,0 +1,32 @@
+Debugger listening on ws://127.0.0.1:53203/ac25743b-0b2e-401f-8c14-6b6fe1a4b5b0
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+
+> agentic-course-starter@0.1.0 verify
+> tsx scripts/verify.ts docs/lab2/verify-input.diff
+
+Debugger listening on ws://127.0.0.1:53206/3e76831d-812d-4f07-8f11-c8a124142db8
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Debugger listening on ws://127.0.0.1:53208/6b694a6f-2638-4f02-a685-06e16a63e8a7
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Верифікатор: gemini-3.5-flash-lite
+
+| id | вердикт | причина | evidence |
+|---|---|---|---|
+| A1 | unknown | Diff містить лише новий файл документації (docs/lab2/baseline.md) і жодним чином не стосується виконання команд `npm run typecheck`, `npm run lint`, `npm test` або `npm run build`. | docs/lab2/baseline.md |
+| A2 | unknown | Наданий diff містить лише файл docs/lab2/baseline.md, але не містить файлу docs/lab2/golden/queries.jsonl, тому зміст та наявність queries.jsonl не можуть бути перевірені за цим diff. | diff --git a/docs/lab2/baseline.md b/docs/lab2/baseline.md
+new file mode 100644
+index 0000000..778b754 |
+| A3 | unknown | Diff містить лише файл docs/lab2/baseline.md, але за критерієм потрібно перевірити наявність результатів для всіх 20 запитів у файлі docs/lab2/eval-report.md. | diff --git a/docs/lab2/baseline.md b/docs/lab2/baseline.md |
+| A4 | fail | У файлі baseline.md вказано, що документів у контексті 0 і частка відповідей із цитатою дорівнює 0% («Частка відповідей із цитатою \| 0% — цитувати нема що»), отже немає жодного валідного ID документа у пошуковій відповіді. | - Документів у контексті: 0 (це і є сенс базової лінії)
+\| Частка відповідей із цитатою \| 0% — цитувати нема що \| |
+| A5 | unknown | Наданий diff містить лише документацію базової лінії (docs/lab2/baseline.md) і не містить коду пошукового MCP-сервера, реалізації read-only інструментів чи перевірки шляхів поза корпусом. | diff --git a/docs/lab2/baseline.md b/docs/lab2/baseline.md |
+| A6 | unknown | Наданий diff містить лише файл docs/lab2/baseline.md, тоді як критерій вимагає перевірний доказ у файлі docs/lab2/mcp-integration.md, якого у diff немає. | diff стосується лише docs/lab2/baseline.md |
+| A7 | unknown | Наданий diff містить лише документацію лаби (docs/lab2/baseline.md) і жодним чином не стосується конфігурації CI-перевірок чи їх доступу до мережі/API. | docs/lab2/baseline.md |
+
+БРАМА ЧЕРВОНА: є fail.
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...

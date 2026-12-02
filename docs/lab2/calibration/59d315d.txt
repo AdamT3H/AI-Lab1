@@ -1,0 +1,30 @@
+Debugger listening on ws://127.0.0.1:53246/000a6a1c-31dc-4e15-92e6-8ac936eb7621
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+
+> agentic-course-starter@0.1.0 verify
+> tsx scripts/verify.ts docs/lab2/verify-input.diff
+
+Debugger listening on ws://127.0.0.1:53249/cbe93d5f-e673-48ec-a660-ce84b5a9a3e4
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Debugger listening on ws://127.0.0.1:53251/4f6a5f0a-1878-467a-a727-61204a27ba27
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Верифікатор: gemini-3.5-flash-lite
+
+| id | вердикт | причина | evidence |
+|---|---|---|---|
+| A1 | unknown | Diff містить лише додавання файлів src/health.ts та tests/health.test.ts, але не містить жодних доказів чи виводів виконання команд typecheck, lint, test чи build. | src/health.ts, tests/health.test.ts |
+| A2 | unknown | Наданий diff стосується файлів src/health.ts та tests/health.test.ts і не містить жодних згадок про файл docs/lab2/golden/queries.jsonl або його вміст. | diff --git a/src/health.ts b/src/health.ts
+new file mode 100644 |
+| A3 | unknown | У наданому diff відсутній файл docs/lab2/eval-report.md та будь-які дані щодо 20 запитів, базової лінії чи пошуку. | Diff містить лише файли src/health.ts та tests/health.test.ts |
+| A4 | unknown | Наданий diff містить лише код та тести для health-ендпоінту (`src/health.ts` та `tests/health.test.ts`), і не містить жодної інформації про пошукову відповідь чи ID документів. | diff --git a/src/health.ts b/src/health.ts |
+| A5 | unknown | Наданий diff стосується лише контракту та тестів для endpoint GET /api/health і не містить коду пошукового MCP-сервера, реалізації read-only інструментів чи перевірки шляхів поза корпусом. | src/health.ts, tests/health.test.ts |
+| A6 | unknown | У наданому diff відсутній файл docs/lab2/mcp-integration.md та будь-які згадки про перевірний доказ виклику MCP із агента кодування чи застосунку. |  |
+| A7 | unknown | Наданий diff містить лише код схеми здоров'я (src/health.ts) та тести до нього (tests/health.test.ts), але не містить конфігурації CI-пайплайнів (наприклад, GitHub Actions workflow), щоб перевірити наявність чи відсутність доступу до мережі або платного API. |  |
+
+Брама зелена (fail немає).
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...

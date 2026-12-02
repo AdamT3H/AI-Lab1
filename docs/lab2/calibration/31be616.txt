@@ -1,0 +1,29 @@
+Debugger listening on ws://127.0.0.1:53267/16d49f5e-e370-4111-bf13-f29650c0194e
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+
+> agentic-course-starter@0.1.0 verify
+> tsx scripts/verify.ts docs/lab2/verify-input.diff
+
+Debugger listening on ws://127.0.0.1:53270/5c9a1f82-627d-41a4-9d91-ebb32dd58747
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Debugger listening on ws://127.0.0.1:53272/1d08bacd-28de-4f44-bb33-c33d433ae33c
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Верифікатор: gemini-3.5-flash-lite
+
+| id | вердикт | причина | evidence |
+|---|---|---|---|
+| A1 | unknown | Diff містить лише додавання нових файлів логів, скриптів, адаптерів і тестів, але він не надає жодних доказів чи виводів виконання команд typecheck, lint, test та build. |  |
+| A2 | unknown | Diff містить реалізацію та тести власного агентного циклу (agent-loop, adapters, tools, tests/agent-loop.test.ts тощо), але в ньому абсолютно немає файлу docs/lab2/golden/queries.jsonl чи його вмісту. | Відсутній будь-який рядок diff для docs/lab2/golden/queries.jsonl |
+| A3 | unknown | У наданому diff відсутній файл docs/lab2/eval-report.md або будь-які дані про 20 запитів. | Diff містить лише .agent-log/agent-loop.jsonl, scripts/measure-loop.ts, src/agent/adapters.ts, src/agent/agent-loop.ts, src/agent/tools.ts та tests/agent-loop.test.ts. |
+| A4 | unknown | Наданий diff містить лише файли реалізації та тестів власного агентного циклу (.agent-log/agent-loop.jsonl, scripts/measure-loop.ts, src/agent/*, tests/agent-loop.test.ts). У ньому немає даних про пошукові відповіді в оцінюванні чи документні ID. | diff --git a/.agent-log/agent-loop.jsonl b/.agent-log/agent-loop.jsonl |
+| A5 | pass | Пошуковий MCP-сервер надає лише read-only інструменти (list_files, read_file), а запити за шляхами поза корпусом (або до секретів на кшталт .env) чітко відхиляються. | src/agent/tools.ts:40 (resolveInside кидає DeniedError для шляхів поза репозиторієм та .env*), src/agent/tools.ts:84 (createTools повертає лише list_files та read_file). |
+| A6 | unknown | У наданому diff відсутній файл docs/lab2/mcp-integration.md та будь-які згадки про виклики MCP із агента чи застосунку в документації. | Diff містить лише файли .agent-log/agent-loop.jsonl, scripts/measure-loop.ts, src/agent/adapters.ts, src/agent/agent-loop.ts, src/agent/tools.ts та tests/agent-loop.test.ts. |
+| A7 | pass | Тести для агентного циклу (tests/agent-loop.test.ts) явно забороняють мережу за допомогою `vi.stubGlobal('fetch', () => Promise.reject(new Error('мережа в тестах заборонена')))` та успішно перевіряють адаптери й логіку без реальних мережевих запитів чи платного API. | tests/agent-loop.test.ts:12-19 |
+
+Брама зелена (fail немає).
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...

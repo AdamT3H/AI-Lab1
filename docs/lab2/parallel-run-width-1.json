@@ -1,0 +1,160 @@
+{
+  "runAt": "2026-12-01T23:21:32.174Z",
+  "model": "gemini-3.5-flash-lite / google",
+  "k": 5,
+  "budget": {
+    "maxBranches": 1,
+    "maxTokens": 60000,
+    "maxWallMs": 600000
+  },
+  "wallMs": 96125,
+  "sumBranchMs": 96124,
+  "inputTokens": 34571,
+  "outputTokens": 1556,
+  "listCostUsd": 0.014261299999999998,
+  "done": 20,
+  "failed": [],
+  "stoppedEarly": false,
+  "branches": [
+    {
+      "id": "q-01",
+      "inputTokens": 2067,
+      "outputTokens": 51,
+      "listCostUsd": 0.0007476,
+      "ms": 1124
+    },
+    {
+      "id": "q-02",
+      "inputTokens": 1522,
+      "outputTokens": 31,
+      "listCostUsd": 0.0005340999999999999,
+      "ms": 4926
+    },
+    {
+      "id": "q-03",
+      "inputTokens": 2472,
+      "outputTokens": 56,
+      "listCostUsd": 0.0008816,
+      "ms": 5350
+    },
+    {
+      "id": "q-04",
+      "inputTokens": 1040,
+      "outputTokens": 150,
+      "listCostUsd": 0.0006869999999999999,
+      "ms": 4753
+    },
+    {
+      "id": "q-05",
+      "inputTokens": 1635,
+      "outputTokens": 6,
+      "listCostUsd": 0.0005055,
+      "ms": 4922
+    },
+    {
+      "id": "q-06",
+      "inputTokens": 1484,
+      "outputTokens": 34,
+      "listCostUsd": 0.0005302,
+      "ms": 4969
+    },
+    {
+      "id": "q-07",
+      "inputTokens": 1928,
+      "outputTokens": 63,
+      "listCostUsd": 0.0007358999999999999,
+      "ms": 5071
+    },
+    {
+      "id": "q-08",
+      "inputTokens": 2317,
+      "outputTokens": 94,
+      "listCostUsd": 0.0009301,
+      "ms": 5116
+    },
+    {
+      "id": "q-09",
+      "inputTokens": 1402,
+      "outputTokens": 56,
+      "listCostUsd": 0.0005606,
+      "ms": 4910
+    },
+    {
+      "id": "q-10",
+      "inputTokens": 1415,
+      "outputTokens": 22,
+      "listCostUsd": 0.0004795,
+      "ms": 4717
+    },
+    {
+      "id": "q-11",
+      "inputTokens": 1585,
+      "outputTokens": 151,
+      "listCostUsd": 0.000853,
+      "ms": 5438
+    },
+    {
+      "id": "q-12",
+      "inputTokens": 2554,
+      "outputTokens": 128,
+      "listCostUsd": 0.0010861999999999998,
+      "ms": 4977
+    },
+    {
+      "id": "q-13",
+      "inputTokens": 1947,
+      "outputTokens": 44,
+      "listCostUsd": 0.0006940999999999999,
+      "ms": 4893
+    },
+    {
+      "id": "q-14",
+      "inputTokens": 1326,
+      "outputTokens": 222,
+      "listCostUsd": 0.0009528,
+      "ms": 5301
+    },
+    {
+      "id": "q-15",
+      "inputTokens": 1764,
+      "outputTokens": 58,
+      "listCostUsd": 0.0006742,
+      "ms": 4634
+    },
+    {
+      "id": "q-16",
+      "inputTokens": 1672,
+      "outputTokens": 138,
+      "listCostUsd": 0.0008466000000000001,
+      "ms": 5289
+    },
+    {
+      "id": "q-17",
+      "inputTokens": 1124,
+      "outputTokens": 69,
+      "listCostUsd": 0.0005097,
+      "ms": 4685
+    },
+    {
+      "id": "q-18",
+      "inputTokens": 2464,
+      "outputTokens": 102,
+      "listCostUsd": 0.0009942,
+      "ms": 5424
+    },
+    {
+      "id": "q-19",
+      "inputTokens": 1608,
+      "outputTokens": 26,
+      "listCostUsd": 0.0005474,
+      "ms": 4488
+    },
+    {
+      "id": "q-20",
+      "inputTokens": 1245,
+      "outputTokens": 55,
+      "listCostUsd": 0.000511,
+      "ms": 5137
+    }
+  ]
+}

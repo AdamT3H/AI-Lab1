@@ -1,0 +1,33 @@
+Debugger listening on ws://127.0.0.1:53114/df224e64-8d0c-4323-bdc7-f68fa9f3a6cd
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+
+> agentic-course-starter@0.1.0 verify
+> tsx scripts/verify.ts docs/lab2/verify-input.diff
+
+Debugger listening on ws://127.0.0.1:53117/1b4aa0c3-9ee6-48a6-a4a6-5237cbdd3e26
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Debugger listening on ws://127.0.0.1:53119/c77868cc-7a19-4c31-b11a-7a5a6eb0516e
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Верифікатор: gemini-3.5-flash-lite
+
+| id | вердикт | причина | evidence |
+|---|---|---|---|
+| A1 | unknown | У наданому diff відсутні відомості про виконання команд `npm run typecheck`, `npm run lint`, `npm test` та `npm run build`. |  |
+| A2 | unknown | Зміни містять лише скрипт валідації (validate-golden.ts), але сам файл з даними docs/lab2/golden/queries.jsonl та його вміст у diff відсутні. | new file mode 100644
+index 0000000..6498d06
+--- /dev/null
++++ b/scripts/validate-golden.ts |
+| A3 | unknown | Diff містить лише новий скрипт валідації `scripts/validate-golden.ts`, але не містить жодних змін чи доказів щодо файлу `docs/lab2/eval-report.md` чи результатів базової лінії та пошуку для запитів. | diff --git a/scripts/validate-golden.ts b/scripts/validate-golden.ts
+new file mode 100644 |
+| A4 | unknown | Наданий diff містить лише скрипт валідації еталонного набору (golden dataset), але в ньому немає логіки пошукової відповіді або перевірки наявності валідних ID документів у прогоні пошуку. | scripts/validate-golden.ts |
+| A5 | unknown | Diff містить лише скрипт валідації еталонного набору (validate-golden.ts). У ньому немає жодного коду пошукового MCP-сервера, інструментів читання чи логіки перевірки шляхів поза корпусом. | scripts/validate-golden.ts |
+| A6 | unknown | У наданому diff додано лише файл `scripts/validate-golden.ts`, тоді як вимога стосується файлу `docs/lab2/mcp-integration.md` та наявності в ньому доказів виклику MCP із агента кодування та із застосунку. Цей файл не зачеплено в diff. |  |
+| A7 | pass | Скрипт валідації локально читає файл за допомогою node:fs та Zod, не виконуючи жодних мережевих запитів чи звернень до платних API. | import { readFileSync } from 'node:fs'; ... Читає JSONL, перевіряє схему й пороги. Мережі не потребує. |
+
+Брама зелена (fail немає).
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...

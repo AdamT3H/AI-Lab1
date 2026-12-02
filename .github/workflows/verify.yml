@@ -1,0 +1,49 @@
+name: Verifier gate
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: Верифікатор (Gemini)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Встановлення залежностей
+        run: npm ci
+
+      - name: Diff зміни (без lock-файлу, журналів і .env)
+        shell: bash
+        run: |
+          git diff "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" \
+            -- . ':!package-lock.json' ':!.agent-log' ':!*.env*' > docs/lab2/verify-input.diff
+          wc -c docs/lab2/verify-input.diff
+
+      - name: Верифікатор (інша модель)
+        shell: bash
+        env:
+          VERIFY_API_KEY: ${{ secrets.VERIFY_API_KEY }}
+          VERIFY_MODEL: gemini-3.5-flash-lite
+          DELAY_MS: '4000'
+        run: |
+          if [ ! -s docs/lab2/verify-input.diff ]; then
+            echo "Diff порожній: нічого перевіряти." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          npm run verify | tee -a "$GITHUB_STEP_SUMMARY"

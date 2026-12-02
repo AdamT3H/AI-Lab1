@@ -1,0 +1,29 @@
+Debugger listening on ws://127.0.0.1:53226/23497b48-4123-4b17-8f94-d976e806e56e
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+
+> agentic-course-starter@0.1.0 verify
+> tsx scripts/verify.ts docs/lab2/verify-input.diff
+
+Debugger listening on ws://127.0.0.1:53229/8e83bf2e-7fb4-43b8-b3f9-73c93ed87b16
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Debugger listening on ws://127.0.0.1:53231/8cdd0dff-0970-4c70-8fa8-3edc06a48c4b
+For help, see: https://nodejs.org/learn/getting-started/debugging
+Debugger attached.
+Верифікатор: gemini-3.5-flash-lite
+
+| id | вердикт | причина | evidence |
+|---|---|---|---|
+| A1 | unknown | Diff містить лише логи агентів, конфігурації хуків та новий скрипт guard-env.mjs. У ньому немає запуску чи результатів виконання npm run typecheck, npm run lint, npm test або npm run build. | Diff не містить результатів виконання команд перевірки типу, лінтування, тестів або збірки. |
+| A2 | unknown | Diff містить лише логи агентів, конфігурації хуків та скрипт захисту середовища (.env), але не містить файлу docs/lab2/golden/queries.jsonl. | diff --git a/.agent-log/codex.jsonl ... diff --git a/scripts/guard-env.mjs ... |
+| A3 | unknown | У наданому diff відсутній файл docs/lab2/eval-report.md та будь-які дані про 20 запитів і результати базової лінії та пошуку. |  |
+| A4 | unknown | Diff містить лише логи агентів, конфігурації хуків та скрипт захисту середовища (.env), але в ньому немає жодної інформації про пошукові відповіді чи ID документів. |  |
+| A5 | unknown | Наданий diff містить лише зміни щодо логування та блокування змін до файлів середовища (.env-файлів) через agent hooks, але не містить коду пошукового MCP-серверу або перевірки шляхів за межами корпусу. | Відсутні зміни в коді MCP-серверів у наданому diff. |
+| A6 | unknown | Diff не містить змін у файлі docs/lab2/mcp-integration.md або перевірних доказів виклику MCP із агента і застосунку. | diff не зачіпає каталог docs/ |
+| A7 | unknown | Diff показує лише налаштування хуків для агента та блокування .env файлів, але не містить інформації про конфігурацію CI (наприклад, GitHub Actions) та те, чи потребують CI-перевірки доступу до мережі або платного API. |  |
+
+Брама зелена (fail немає).
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
+Waiting for the debugger to disconnect...
