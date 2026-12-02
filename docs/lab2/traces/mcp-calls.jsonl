@@ -1,0 +1,7 @@
+{"ts":"2026-12-02T09:01:44.908Z","source":"unknown","tool":"fetch_chunk","args":{"id":"doc-01#0000"},"result":"ok"}
+{"ts":"2026-12-02T12:31:32.697Z","source":"lab2-app","tool":"search_corpus","args":{"query":"код помилки E-418","topK":3},"result":"refused","why":"AI_LoadAPIKeyError: Google Generative AI API key is missing. Pass it using the 'apiKey' parameter or the GOOGLE_GENERATIVE_AI_API_KEY environment variable."}
+{"ts":"2026-12-02T12:31:32.701Z","source":"lab2-app","tool":"fetch_chunk","args":{"id":"doc-01#0000"},"result":"ok"}
+{"ts":"2026-12-02T12:31:32.702Z","source":"lab2-app","tool":"fetch_chunk","args":{"id":"doc-99#0000"},"result":"refused","why":"Error: фрагмента doc-99#0000 немає в індексі"}
+{"ts":"2026-12-02T12:34:42.250Z","source":"lab2-app","tool":"search_corpus","args":{"query":"код помилки E-418","topK":3},"result":"ok","hits":3}
+{"ts":"2026-12-02T12:34:42.253Z","source":"lab2-app","tool":"fetch_chunk","args":{"id":"doc-01#0000"},"result":"ok"}
+{"ts":"2026-12-02T12:34:42.254Z","source":"lab2-app","tool":"fetch_chunk","args":{"id":"doc-99#0000"},"result":"refused","why":"Error: фрагмента doc-99#0000 немає в індексі"}
