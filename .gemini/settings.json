@@ -1,0 +1,14 @@
+{
+    "mcpServers": {
+      "lab2-corpus": {
+        "command": "npx",
+        "args": ["tsx", "src/mcp/server.ts"],
+        "cwd": ".",
+        "env": {
+          "MCP_CLIENT_LABEL": "gemini-cli"
+        },
+        "timeout": 30000,
+        "includeTools": ["search_corpus", "fetch_chunk"]
+      }
+    }
+}
