@@ -37,7 +37,9 @@ describe('agent-aisdk: ToolLoopAgent (AI SDK 7)', () => {
       doGenerate: [toolCall('write_file', { path: 'a.txt', content: 'x' }, 'c1'), text('{"summary":"ok","written":[]}')],
     });
     const ask = vi.fn(async () => approved);
-    const run = await runWithApproval(createAgent(model, fs), 'запиши a.txt', ask);
+    const makeAgent = (maxSteps: number, stepOffset: number, totalSteps: number) =>
+      createAgent(model, fs, maxSteps, 'test-agent', stepOffset, totalSteps);
+    const run = await runWithApproval(makeAgent, 'запиши a.txt', ask);
     expect(run.first.content.some((p) => p.type === 'tool-approval-request')).toBe(true);
     expect(run.first.steps).toHaveLength(1); // агент зупинився на запиті, інструмент не виконано
     expect(ask).toHaveBeenCalledWith('write_file', { path: 'a.txt', content: 'x' });
