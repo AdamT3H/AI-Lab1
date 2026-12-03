@@ -15,7 +15,7 @@ export const verifyReport = z.object({ results: z.array(criterionVerdict).min(1)
 export type CriterionVerdict = z.infer<typeof criterionVerdict>;
 export type VerifyReport = z.infer<typeof verifyReport>;
 
-/** Брама: червоно, щойно є хоч один fail. unknown браму не валить, але потрапляє у звіт. */
+/** У харнесі все, що не pass, блокує браму — зокрема unknown. */
 export function isBlocked(report: VerifyReport): boolean {
-  return report.results.some((r) => r.verdict === 'fail');
+  return report.results.some((result) => result.verdict !== 'pass');
 }

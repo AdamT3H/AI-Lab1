@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 
 import { geminiRunner, runTask, type Task } from './run-task';
@@ -46,6 +47,10 @@ for (const task of tasks) {
 
   mkdirSync(dirname(tree), { recursive: true });
   git(['worktree', 'add', '-b', branch, tree, 'HEAD'], repoRoot);
+
+  if (!existsSync(join(tree, 'node_modules'))) {
+    execFileSync('npm', ['ci'], { cwd: tree, stdio: 'inherit' });
+  }
 
   let completed = false;
 
