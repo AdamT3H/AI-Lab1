@@ -4,15 +4,24 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 export interface Task {
-  readonly id: string;
-  readonly input: string;
-  readonly acceptance: readonly string[];
-  readonly budget: { readonly max_turns: number; readonly max_usd: number; readonly timeout_s: number };
-  readonly files?: readonly string[];
-}
+    readonly id: string;
+    readonly input: string;
+    readonly acceptance: readonly string[];
+    readonly budget: {
+      readonly max_turns: number;
+      readonly max_usd: number;
+      readonly timeout_s: number;
+    };
+    readonly files?: readonly string[];
+  
+    readonly label?: Readonly<Record<string, boolean>>;
+    readonly source?: string;
+    readonly bucket?: 'regression' | 'new' | 'edge';
+    readonly frozen_at?: string;
+  }
 
 export interface AgentResult {
   readonly exitCode: number;
@@ -45,15 +54,14 @@ export interface RunRecord {
 
 /** Спільна обвʼязка процесу: таймаут задачі тримає сам процес. */
 function spawnAgent(bin: string, args: readonly string[], cwd: string, timeoutS: number): AgentResult {
-  const r = spawnSync(bin, [...args], {
-    cwd,
-    encoding: 'utf8',
-    timeout: timeoutS * 1000,
-    // SIGINT дає агентові завершити хід; на Windows процес завершується безумовно
-    killSignal: 'SIGINT',
-    // npm-встановлені CLI у Windows — це .cmd-обгортки, тому там потрібна оболонка
-    shell: process.platform === 'win32',
-  });
+    const r = spawnSync(bin, [...args], {
+        cwd,
+        encoding: 'utf8',
+        timeout: timeoutS * 1000,
+        killSignal: 'SIGINT',
+        shell: process.platform === 'win32',
+        env: process.env,
+      });
   return {
     exitCode: r.status ?? 1,
     stdout: r.stdout ?? '',
@@ -84,6 +92,18 @@ export const claudeRunner: AgentRunner = (task, cwd) => {
   );
 };
 
+/** Локальний AI SDK runner через Ollama, обмежений worktree та task.files. */
+export const ollamaRunner: AgentRunner = (task, cwd) => {
+    const script = resolve(process.cwd(), 'scripts/harness/ollama-task.ts');
+  
+    return spawnAgent(
+      'npx',
+      ['tsx', script, JSON.stringify(task)],
+      cwd,
+      task.budget.timeout_s,
+    );
+  };
+
 /**
  * З --output-format json Claude Code дає session_id і total_cost_usd.
  * Назви полів ТОКЕНІВ у джерелах курсу не зафіксовано: підставте їх
@@ -95,8 +115,10 @@ export function readMeta(stdout: string) {
     const j = JSON.parse(stdout) as Record<string, unknown>;
     return {
       session_id: typeof j.session_id === 'string' ? j.session_id : null,
-      input_tokens: null as number | null,   // ← підставте спостережене поле
-      output_tokens: null as number | null,  // ← підставте спостережене поле
+      input_tokens:
+      typeof j.input_tokens === 'number' ? j.input_tokens : null,
+    output_tokens:
+      typeof j.output_tokens === 'number' ? j.output_tokens : null,
       cost_usd_estimate: typeof j.total_cost_usd === 'number' ? j.total_cost_usd : null,
     };
   } catch {

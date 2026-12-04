@@ -1,0 +1,388 @@
+=== docs/lab3/runs/t-01-1796250833311/
+--- run.json
+{
+  "task_id": "t-01",
+  "agent_path": "gemini-cli",
+  "artifact_dir": "runs/t-01-1796250833311",
+  "started_at": "2026-12-02T22:33:53.311Z",
+  "ended_at": "2026-12-02T22:33:56.466Z",
+  "duration_s": 3.2,
+  "exit_status": "agent_failed",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 2
+    },
+    {
+      "cmd": "npm test -- tests/metrics.test.ts",
+      "exit": 1
+    }
+  ],
+  "acceptance_passed": false,
+  "session_id": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+--- output.txt
+=== docs/lab3/runs/t-01-2026-12-02T22-37-58-937Z-7c033b29/
+--- run.json
+{
+  "task_id": "t-01",
+  "agent_path": "gemini-cli",
+  "artifact_dir": "docs/lab3/runs/t-01-2026-12-02T22-37-58-937Z-7c033b29",
+  "started_at": "2026-12-02T22:37:59.026Z",
+  "ended_at": "2026-12-02T22:38:01.901Z",
+  "duration_s": 2.9,
+  "exit_status": "agent_failed",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 2
+    },
+    {
+      "cmd": "npm test -- tests/metrics.test.ts",
+      "exit": 1
+    }
+  ],
+  "acceptance_passed": false,
+  "session_id": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+--- output.txt
+=== docs/lab3/runs/t-01-2026-12-03T12-24-20-092Z-17194a93/
+--- run.json
+{
+  "task_id": "t-01",
+  "agent_path": "gemini-cli",
+  "artifact_dir": "docs/lab3/runs/t-01-2026-12-03T12-24-20-092Z-17194a93",
+  "started_at": "2026-12-03T12:24:20.237Z",
+  "ended_at": "2026-12-03T12:33:57.321Z",
+  "duration_s": 577.1,
+  "exit_status": "agent_failed",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 2
+    },
+    {
+      "cmd": "npm test -- tests/metrics.test.ts",
+      "exit": 1
+    }
+  ],
+  "acceptance_passed": false,
+  "session_id": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+--- output.txt
+=== docs/lab3/runs/t-01-2026-12-03T12-36-31-962Z-29ea31a2/
+--- run.json
+{
+  "task_id": "t-01",
+  "agent_path": "gemini-cli",
+  "artifact_dir": "docs/lab3/runs/t-01-2026-12-03T12-36-31-962Z-29ea31a2",
+  "started_at": "2026-12-03T12:36:41.631Z",
+  "ended_at": "2026-12-03T12:38:32.387Z",
+  "duration_s": 110.8,
+  "exit_status": "agent_failed",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test -- tests/metrics.test.ts",
+      "exit": 0
+    }
+  ],
+  "acceptance_passed": true,
+  "session_id": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+--- output.txt
+=== docs/lab3/runs/t-01-2026-12-03T22-36-18-810Z-2019fb78/
+--- run.json
+{
+  "task_id": "t-01",
+  "agent_path": "ollama-ai-sdk",
+  "artifact_dir": "docs/lab3/runs/t-01-2026-12-03T22-36-18-810Z-2019fb78",
+  "started_at": "2026-12-03T22:36:26.174Z",
+  "ended_at": "2026-12-03T22:36:37.233Z",
+  "duration_s": 11.1,
+  "exit_status": "agent_failed",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test -- tests/metrics.test.ts",
+      "exit": 0
+    }
+  ],
+  "acceptance_passed": true,
+  "session_id": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+--- output.txt
+=== docs/lab3/runs/t-01-2026-12-03T22-37-10-413Z-d9b8b501/
+--- run.json
+{
+  "task_id": "t-01",
+  "agent_path": "ollama-ai-sdk",
+  "artifact_dir": "docs/lab3/runs/t-01-2026-12-03T22-37-10-413Z-d9b8b501",
+  "started_at": "2026-12-03T22:37:16.657Z",
+  "ended_at": "2026-12-03T22:39:17.152Z",
+  "duration_s": 120.5,
+  "exit_status": "ok",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test -- tests/metrics.test.ts",
+      "exit": 0
+    }
+  ],
+  "acceptance_passed": true,
+  "session_id": null,
+  "input_tokens": 6155,
+  "output_tokens": 943,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+--- output.txt
+{"task_id":"t-01","text":"","steps":3,"input_tokens":6155,"output_tokens":943}
+=== docs/lab3/runs/t-02-2026-12-03T21-43-32-193Z-7ba8473d/
+--- run.json
+{
+  "task_id": "t-02",
+  "agent_path": "gemini-cli",
+  "artifact_dir": "docs/lab3/runs/t-02-2026-12-03T21-43-32-193Z-7ba8473d",
+  "started_at": "2026-12-03T21:43:41.320Z",
+  "ended_at": "2026-12-03T21:46:50.180Z",
+  "duration_s": 188.9,
+  "exit_status": "agent_failed",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 2
+    },
+    {
+      "cmd": "npm test -- tests/metrics.test.ts",
+      "exit": 0
+    }
+  ],
+  "acceptance_passed": false,
+  "session_id": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+--- output.txt
+=== docs/lab3/runs/t-02-2026-12-03T21-58-21-919Z-72d2900b/
+--- run.json
+{
+  "task_id": "t-02",
+  "agent_path": "ollama-ai-sdk",
+  "artifact_dir": "docs/lab3/runs/t-02-2026-12-03T21-58-21-919Z-72d2900b",
+  "started_at": "2026-12-03T21:58:31.939Z",
+  "ended_at": "2026-12-03T22:03:14.870Z",
+  "duration_s": 282.9,
+  "exit_status": "ok",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 2
+    },
+    {
+      "cmd": "npm test -- tests/metrics.test.ts",
+      "exit": 0
+    }
+  ],
+  "acceptance_passed": false,
+  "session_id": null,
+  "input_tokens": 9613,
+  "output_tokens": 2739,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+diff --git a/src/metrics.ts b/src/metrics.ts
+index 551b69c..8a62020 100644
+--- a/src/metrics.ts
++++ b/src/metrics.ts
+@@ -28,7 +28,9 @@ export interface Hit {
+       throw new RangeError('recall@k не визначено для запиту з порожнім must_cite');
+     }
+     const found = docsAtK(hits, k).filter((id) => mustCite.includes(id)).length;
+-    return found / mustCite.length;
++    // Ураховувати лише унікальні документи в mustCite
++    const uniqueMustCite = new Set(mustCite);
++    return found / uniqueMustCite.size;
+   }
+   
+   /** Обернений ранг першого влучання серед топ-k ФРАГМЕНТІВ. Немає влучань — 0. */
+@@ -91,4 +93,4 @@ export interface Hit {
+       buckets.set(key, bucket);
+     }
+     return [...buckets.values()].sort((a, b) => b.ids.length - a.ids.length);
+-}
+\ No newline at end of file
++}
+--- output.txt
+{"task_id":"t-02","text":"","steps":4,"input_tokens":9613,"output_tokens":2739}
+=== docs/lab3/runs/t-03-2026-12-03T22-19-33-409Z-283cf53a/
+--- run.json
+{
+  "task_id": "t-03",
+  "agent_path": "ollama-ai-sdk",
+  "artifact_dir": "docs/lab3/runs/t-03-2026-12-03T22-19-33-409Z-283cf53a",
+  "started_at": "2026-12-03T22:19:42.515Z",
+  "ended_at": "2026-12-03T22:21:16.115Z",
+  "duration_s": 93.6,
+  "exit_status": "ok",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test -- tests/cost.test.ts",
+      "exit": 0
+    }
+  ],
+  "acceptance_passed": true,
+  "session_id": null,
+  "input_tokens": 7822,
+  "output_tokens": 744,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+--- output.txt
+{"task_id":"t-03","text":"","steps":4,"input_tokens":7822,"output_tokens":744}
+=== docs/lab3/runs/t-04-2026-12-03T22-24-16-440Z-c3727e31/
+--- run.json
+{
+  "task_id": "t-04",
+  "agent_path": "ollama-ai-sdk",
+  "artifact_dir": "docs/lab3/runs/t-04-2026-12-03T22-24-16-440Z-c3727e31",
+  "started_at": "2026-12-03T22:24:23.842Z",
+  "ended_at": "2026-12-03T22:26:03.831Z",
+  "duration_s": 100,
+  "exit_status": "ok",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test -- tests/cost.test.ts",
+      "exit": 0
+    }
+  ],
+  "acceptance_passed": true,
+  "session_id": null,
+  "input_tokens": 4617,
+  "output_tokens": 290,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+--- output.txt
+{"task_id":"t-04","text":"","steps":2,"input_tokens":4617,"output_tokens":290}
+=== docs/lab3/runs/t-05-2026-12-03T22-27-43-848Z-f988b2ac/
+--- run.json
+{
+  "task_id": "t-05",
+  "agent_path": "ollama-ai-sdk",
+  "artifact_dir": "docs/lab3/runs/t-05-2026-12-03T22-27-43-848Z-f988b2ac",
+  "started_at": "2026-12-03T22:29:05.197Z",
+  "ended_at": "2026-12-03T22:30:34.090Z",
+  "duration_s": 88.9,
+  "exit_status": "ok",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test -- tests/cost.test.ts",
+      "exit": 0
+    }
+  ],
+  "acceptance_passed": true,
+  "session_id": null,
+  "input_tokens": 6955,
+  "output_tokens": 365,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+--- output.txt
+{"task_id":"t-05","text":"","steps":3,"input_tokens":6955,"output_tokens":365}
+=== docs/lab3/runs/t-06-2026-12-03T22-32-04-636Z-0ac792d0/
+--- run.json
+{
+  "task_id": "t-06",
+  "agent_path": "ollama-ai-sdk",
+  "artifact_dir": "docs/lab3/runs/t-06-2026-12-03T22-32-04-636Z-0ac792d0",
+  "started_at": "2026-12-03T22:32:12.734Z",
+  "ended_at": "2026-12-03T22:33:55.724Z",
+  "duration_s": 103,
+  "exit_status": "ok",
+  "acceptance": [
+    {
+      "cmd": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test -- tests/metrics.test.ts",
+      "exit": 0
+    }
+  ],
+  "acceptance_passed": true,
+  "session_id": null,
+  "input_tokens": 5003,
+  "output_tokens": 784,
+  "cost_usd_estimate": null,
+  "trace_id": null,
+  "gates": {}
+}
+--- patch.diff
+--- output.txt
+{"task_id":"t-06","text":"Зараз зробию необхідні зміни в файлі `src/metrics.ts` і додадам тести в `tests/metrics.test.ts`.","steps":3,"input_tokens":5003,"output_tokens":784}

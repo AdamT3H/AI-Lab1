@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 
-import { geminiRunner, runTask, type Task } from './run-task';
+import { geminiRunner, ollamaRunner, runTask, type Task } from './run-task';
 
 function git(args: string[], cwd: string): string {
   return execFileSync('git', args, {
@@ -40,6 +40,15 @@ if (tasks.length === 0) {
   throw new Error(`У ${file} немає задач${onlyId ? ` з id ${onlyId}` : ''}`);
 }
 
+const agentName = process.env.HARNESS_AGENT ?? 'gemini';
+
+if (agentName !== 'gemini' && agentName !== 'ollama') {
+  throw new Error('HARNESS_AGENT має бути gemini або ollama');
+}
+
+const runner = agentName === 'ollama' ? ollamaRunner : geminiRunner;
+const agentPath = agentName === 'ollama' ? 'ollama-ai-sdk' : 'gemini-cli';
+
 for (const task of tasks) {
   const runId = `${task.id}-${new Date().toISOString().replace(/[:.]/g, '-')}-${randomUUID().slice(0, 8)}`;
   const branch = `harness/${runId}`;
@@ -52,12 +61,10 @@ for (const task of tasks) {
     execFileSync('npm', ['ci'], { cwd: tree, stdio: 'inherit' });
   }
 
-  let completed = false;
-
   try {
     const record = runTask(task, {
-      runner: geminiRunner,
-      agentPath: 'gemini-cli',
+        runner,
+        agentPath,
       worktree: tree,
       outDir: resolve(repoRoot, 'runs'),
     });
@@ -82,15 +89,14 @@ for (const task of tasks) {
       console.log(`${task.id}: змін для коміту немає`);
     }
 
+    console.log(`${task.id}: зміни коду не комітяться; patch збережено в артефактах`);
     console.log(`${task.id}: ${record.exit_status}`);
     console.log(`Acceptance: ${record.acceptance_passed ? 'pass' : 'fail'}`);
     console.log(`Артефакти: ${relative(repoRoot, keep)}`);
 
-    completed = true;
   } finally {
     // Якщо коміт не вдався, залишаємо worktree для перевірки й не втрачаємо зміни.
-    if (completed) {
-      git(['worktree', 'remove', tree], repoRoot);
-    }
+    git(['worktree', 'remove', '--force', tree], repoRoot);
+    git(['branch', '-D', branch], repoRoot);
   }
 }

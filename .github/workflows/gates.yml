@@ -98,6 +98,45 @@ jobs:
           path: .next/**
           if-no-files-found: ignore
 
+  evals:
+    name: evals
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Gemini CLI
+        timeout-minutes: 5
+        run: npm install --global @google/gemini-cli
+
+      - name: Run regression evals and gate
+        id: eval
+        timeout-minutes: 45
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+          EVAL_K: '1'
+          EVAL_BUCKET: regression
+        run: |
+          npx tsx scripts/evals/run-evals.ts docs/lab3/tasks.jsonl
+          npx tsx scripts/evals/gate.ts
+          echo "verdict=pass" >> "$GITHUB_OUTPUT"
+
+      - if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: evals
+          path: docs/lab3/evals.jsonl
+          if-no-files-found: ignore
+
   record:
     name: record
     needs: [types, lint, tests, build]
